@@ -36,8 +36,20 @@ def log_softmax(x, axis=-1):
 
     return result
 
-# Step 2 - softmax (not yet solved)
-# TODO: implement
+# Step 2 - softmax
+import numpy as np
+
+def softmax(logits, axis=-1):
+    # Subtract maximum value for numerical stability
+    shifted_logits = logits - np.max(logits, axis=axis, keepdims=True)
+
+    # Calculate exponentials
+    exp_logits = np.exp(shifted_logits)
+
+    # Normalize to get probabilities
+    result = exp_logits / np.sum(exp_logits, axis=axis, keepdims=True)
+
+    return result
 
 # Step 3 - gather_token_logprobs (not yet solved)
 # TODO: implement
